@@ -1,6 +1,17 @@
 {
   description = "An efficient, portable erasure coding tool";
 
+  # We'll have to add our `user` or `@group` to trusted-users in nix
+  # configuration for extra-substituters to work.
+  nixConfig = {
+    extra-substituters = [
+      "https://tahoe-lafs-opensource.cachix.org"
+    ];
+    extra-trusted-public-keys = [
+      "tahoe-lafs-opensource.cachix.org-1:eIKCHOPJYceJ2gb74l6e0mayuSdXqiavxYeAio0LFGo="
+    ];
+  };
+
   inputs = {
     # Nix Inputs
     nixpkgs.url = github:nixos/nixpkgs/?ref=nixos-22.11;
